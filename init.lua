@@ -71,6 +71,13 @@ if env.getBool("ENABLE_MENUBAR_HUB", true) then
 end
 
 -------------------------------------------------
+-- XERJ Code Search (local code index; inactive when the binary is missing)
+-------------------------------------------------
+if env.getBool("ENABLE_XERJ", true) then
+    safeLoad("xerj")
+end
+
+-------------------------------------------------
 -- Optional User Extensions (local_init.lua)
 -------------------------------------------------
 local localInitPath = hs.configdir .. "/local_init.lua"

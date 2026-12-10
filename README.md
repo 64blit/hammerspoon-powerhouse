@@ -85,6 +85,15 @@ Spotlight-style keyboard launcher for every tool, AI transform, and shortcut:
 - **Official Spoons**: Bundled `ClipboardTool` (`⌘⌥V`) and `Caffeine` (`⌃⌥⌘C`).
 - **Unified Menubar Hub (`🧰`)**: Consolidates all tools under one clean icon and supports `menubar_hub.registerTool(...)` for custom extensions.
 
+### 🔎 10. Code Search (XERJ)
+- Local code search over your own repositories, backed by a [XERJ](https://github.com/xerj-org/xerj) node on `127.0.0.1` with API-key auth.
+- **Code Search (XERJ)** in the Command Palette: type words or a symbol name, get `file:line` hits from every indexed folder, press `↵` to open the hit in your editor.
+- **XERJ: Index a Folder** adds a repository to the index. **XERJ: Node Status** shows the node and the number of indexed folders.
+- The module starts the node when it is not running (through the `org.xerj.node` launchd agent when `xerj service install` wrote one). It reads the API key from `<XERJ_DATA_DIR>/admin.key` at run time and stores it nowhere. The default data folder is `~/.xerj/data`.
+- Use one index prefix for each repository (the repository name). A scheduled re-run of `xerj autoindex <folder> --prefix <name> --no-graph` keeps an index current.
+- AI agents can use the same index (`xerj search`, `xerj def`, or the `xerj mcp` server) to read less code and spend fewer tokens.
+- Setup: put the `xerj` binary at `~/.local/bin/xerj` (or set `XERJ_BIN`). The module is inactive when the binary is missing.
+
 ---
 
 ## 🚀 Quickstart (2 Minutes)
@@ -174,6 +183,7 @@ XAI_API_KEY=xai-...
 ├── window_overlay.lua         # Floating Picture-in-Picture window mirror
 ├── keystroke_visualizer.lua   # On-screen keystroke HUD
 ├── nightshade.lua             # Software redshift screen tint overlay
+├── xerj.lua                   # XERJ local code search (palette + menubar)
 ├── spoons_setup.lua           # ClipboardTool & Caffeine configuration
 ├── install_tools.lua          # In-app one-click Homebrew dependency installer
 ├── assets/
