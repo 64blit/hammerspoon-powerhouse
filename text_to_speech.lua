@@ -3,8 +3,9 @@
 --
 -- Supported TTS engines (configurable via TTS_ENGINE in ~/.hammerspoon/.env
 -- or live via the Read Aloud menubar):
---   • auto       — Local Kokoro (if KOKORO_TTS_DIR configured) → OpenRouter (if key set) → macOS say
+--   • auto       — Local Kokoro (if installed) → OpenRouter (if key set) → macOS say
 --   • kokoro     — Offline local Kokoro-82M via kokoro_speak.py (falls back to macOS say)
+--                  ./install.sh downloads the model + Python runtime into ~/.hammerspoon/.kokoro
 --   • openrouter — Cloud TTS via openrouter_tts.py (falls back to macOS say)
 --   • say        — Native macOS `say` (instant, zero setup, fully offline)
 --
@@ -16,11 +17,14 @@
 local env = require("env_loader")
 local menuIcon = hs.menubar.new()
 
-local KOKORO_DIR = env.getPath("KOKORO_TTS_DIR", "")
+local KOKORO_DIR = env.getPath("KOKORO_TTS_DIR", hs.configdir .. "/.kokoro")
 local KOKORO_VOICE = env.get("KOKORO_TTS_VOICE", "bm_george")
+-- Two runtime layouts (see kokoro_speak.py): the ONNX model that install.sh downloads,
+-- or a custom MLX runtime (used when <dir>/engines.py exists).
+local KOKORO_MLX = hs.fs.attributes(KOKORO_DIR .. "/engines.py") ~= nil
 local KOKORO_MODEL_DIR = env.getPath(
     "KOKORO_TTS_MODEL_DIR",
-    (KOKORO_DIR ~= "" and (KOKORO_DIR .. "/weights/Kokoro-82M-bf16") or "")
+    KOKORO_DIR .. (KOKORO_MLX and "/weights/Kokoro-82M-bf16" or "/weights/Kokoro-82M-v1.0-ONNX")
 )
 local KOKORO_PY = env.getPath(
     "KOKORO_TTS_PYTHON",
@@ -106,8 +110,8 @@ local function kokoroMissing()
     local required = {
         KOKORO_PY,
         KOKORO_SCRIPT,
-        KOKORO_MODEL_DIR .. "/kokoro-v1_0.safetensors",
-        KOKORO_MODEL_DIR .. "/voices/" .. KOKORO_VOICE .. ".safetensors",
+        KOKORO_MODEL_DIR .. (KOKORO_MLX and "/kokoro-v1_0.safetensors" or "/onnx/model_quantized.onnx"),
+        KOKORO_MODEL_DIR .. "/voices/" .. KOKORO_VOICE .. (KOKORO_MLX and ".safetensors" or ".bin"),
     }
     for _, p in ipairs(required) do
         if not hs.fs.attributes(p) then return p end
@@ -349,7 +353,7 @@ local function buildTTSMenu()
 
     local engineOptions = {
         { key = "auto",       label = "Auto (" .. effectiveEngine() .. ")" },
-        { key = "kokoro",     label = "Kokoro (Local Offline)" .. (kokoroMissing() and " — not configured" or "") },
+        { key = "kokoro",     label = "Kokoro (Local Offline)" .. (kokoroMissing() and " — run ./install.sh" or "") },
         { key = "openrouter", label = "OpenRouter TTS" .. (env.has("OPENROUTER_API_KEY") and "" or " — needs API key") },
         { key = "say",        label = "macOS say (Built-in)" },
     }

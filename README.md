@@ -55,7 +55,7 @@ Spotlight-style keyboard launcher for every tool, AI transform, and shortcut:
 ### 🔊 3. Multi-Engine Read Aloud & Cliffnotes Summarizer (`⌃⌥S` / `⌃⌥⇧S`)
 - **`⌃⌥S` (Read Verbatim)** / **`⌃⌥⇧S` (Summarize to Spoken Cliffnotes & Read)**.
 - **Multi-Engine Support** (switchable live from the menubar or `TTS_ENGINE` in `.env`):
-  1. **Local Kokoro-82M** (offline sentence-chunked synthesis when `KOKORO_TTS_DIR` is configured)
+  1. **Local Kokoro-82M** (offline sentence-chunked neural voice; `./install.sh` downloads the model automatically)
   2. **OpenRouter Cloud TTS** (high-quality speech via `OPENROUTER_API_KEY`)
   3. **macOS `say`** (zero-config built-in offline fallback — works immediately out of the box)
 
@@ -114,6 +114,7 @@ cd ~/.hammerspoon
 - Creates `~/.hammerspoon/.env` from `.env.example` (never overwrites existing files)
 - Creates `~/.hammerspoon/local_init.lua` from `local_init.example.lua` for custom hotkeys and extensions
 - Optionally installs Homebrew dependencies (`ffmpeg`, `gifski`, `uv`, `ttyd`) and builds the OCR/translator helpers
+- Downloads the local **Kokoro-82M** speech model for offline Read Aloud into `~/.hammerspoon/.kokoro` (ignored by Git): the q8 ONNX export (~95 MB) and 6 English voices from [onnx-community/Kokoro-82M-v1.0-ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) at a pinned commit, each file verified by size and SHA-256, plus a Python runtime (`onnxruntime`, `espeak-ng`) created with `uv` (about 230 MB on disk in total). Files that are already correct are skipped. When offline, the step prints a warning and Read Aloud falls back to macOS `say`; re-run `./install.sh` later. Skip it with `./install.sh --no-tts`.
 
 ### 3. Add Optional API Keys
 Edit `~/.hammerspoon/.env`:
@@ -121,7 +122,7 @@ Edit `~/.hammerspoon/.env`:
 OPENROUTER_API_KEY=sk-or-...
 XAI_API_KEY=xai-...
 ```
-> **Zero-key start:** Command Palette, Magnifier/Recorder, Visual Image Scraper, Window PiP, Keystroke Visualizer, Nightshade, Clipboard History, Caffeine, and Read Aloud (`macOS say`) all work immediately without any API keys.
+> **Zero-key start:** Command Palette, Magnifier/Recorder, Visual Image Scraper, Window PiP, Keystroke Visualizer, Nightshade, Clipboard History, Caffeine, and Read Aloud (local Kokoro-82M, or `macOS say`) all work immediately without any API keys.
 
 ### 4. Grant macOS Permissions & Launch
 1. Open **Hammerspoon** and grant **Accessibility** and **Screen Recording** permissions in System Settings.
@@ -174,6 +175,7 @@ XAI_API_KEY=xai-...
 ├── text_refiner.lua           # In-place dictation polisher & translator
 ├── text_to_speech.lua         # Multi-engine Read Aloud (Kokoro / OpenRouter / macOS say)
 ├── kokoro_speak.py            # Offline sentence-chunked Kokoro-82M synthesizer
+├── .kokoro/                   # Kokoro-82M model + Python runtime (downloaded by install.sh, not in Git)
 ├── openrouter_tts.py          # OpenRouter TTS & Cliffnotes LLM summarizer
 ├── mouse_magnifier.lua        # Magnifier + hardware MP4/GIF/WebM recorder
 ├── window_translator.lua      # Apple Vision OCR & real-time screen translation overlay

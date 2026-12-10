@@ -35,6 +35,11 @@ Icon
 /translator_helper/translate_server/node_modules/
 /translator_helper/translate_server/package-lock.json
 
+# Local Kokoro-82M speech model + Python runtime (downloaded by install.sh)
+/.kokoro/
+*.onnx
+*.download
+
 # Tool caches & Temporary media
 /tmp/
 *.tmp
