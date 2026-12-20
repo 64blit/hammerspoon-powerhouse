@@ -34,6 +34,8 @@ Icon
 /translator_helper/ocr_helper
 /translator_helper/translate_server/node_modules/
 /translator_helper/translate_server/package-lock.json
+/github_device/node_modules/
+/github_device/package-lock.json
 
 # Local Kokoro-82M speech model + Python runtime (downloaded by install.sh)
 /.kokoro/

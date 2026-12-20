@@ -82,6 +82,7 @@ Spotlight-style keyboard launcher for every tool, AI transform, and shortcut:
 - **Window Picture-in-Picture** (`⌃⌥⌘T`): Pin any focused window as a live floating thumbnail.
 - **Keystroke Visualizer** (`⌃⌥⌘K`): Clean on-screen HUD showing modifier chords & keys for demos and screen recordings.
 - **Nightshade**: Click-through software redshift overlay that works even on Apple XDR / Reference Mode displays.
+- **GitHub Device Login** (`⌃⌥⌘L`): Copy a device code (e.g. from `gh auth login`), press the hotkey. Playwright opens `github.com/login/device` in Brave (or Chrome) with its own profile, types the code, clicks Continue and Authorize. Sign in to GitHub once in that window on the first run. Needs `npm install` in `github_device/` (`install.sh` does it).
 - **Official Spoons**: Bundled `ClipboardTool` (`⌘⌥V`) and `Caffeine` (`⌃⌥⌘C`).
 - **Unified Menubar Hub (`🧰`)**: Consolidates all tools under one clean icon and supports `menubar_hub.registerTool(...)` for custom extensions.
 

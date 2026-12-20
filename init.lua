@@ -78,6 +78,13 @@ if env.getBool("ENABLE_XERJ", true) then
 end
 
 -------------------------------------------------
+-- GitHub Device Login (⌃⌥⌘L: enter a copied device code on github.com)
+-------------------------------------------------
+if env.getBool("ENABLE_GITHUB_DEVICE", true) then
+    safeLoad("github_device")
+end
+
+-------------------------------------------------
 -- Optional User Extensions (local_init.lua)
 -------------------------------------------------
 local localInitPath = hs.configdir .. "/local_init.lua"

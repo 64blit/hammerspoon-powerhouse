@@ -266,6 +266,12 @@ if [[ "$INSTALL_DEPS" == "1" ]]; then
         (cd "$TARGET_DIR/translator_helper/translate_server" && npm install --silent) || echo "⚠️  npm install failed"
     fi
 
+    # Install GitHub Device Login Playwright dependency
+    if command -v npm >/dev/null 2>&1 && [[ ! -d "$TARGET_DIR/github_device/node_modules" ]]; then
+        echo "📦 Installing GitHub Device Login dependency (playwright-core)..."
+        (cd "$TARGET_DIR/github_device" && npm install --silent) || echo "⚠️  npm install failed"
+    fi
+
     # Local Kokoro-82M speech model (~95 MB) + Python runtime for offline Read Aloud
     if [[ "$INSTALL_TTS" == "1" ]] && confirm "Download the local Kokoro-82M speech model for offline Read Aloud (~95 MB)?"; then
         install_kokoro_tts || echo "⚠️  Kokoro setup failed (Read Aloud falls back to macOS say)"
