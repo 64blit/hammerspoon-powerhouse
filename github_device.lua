@@ -46,4 +46,27 @@ assert(not M.parseCode("hello world") and not M.parseCode(nil))
 
 hs.hotkey.bind({"ctrl", "alt", "cmd"}, "L", M.run)
 
+-- Command Palette + Menubar Hub registration (same pattern as xerj.lua)
+local env = require("env_loader")
+if env.getBool("ENABLE_COMMAND_PALETTE", true) then
+    local ok, palette = pcall(require, "command_palette")
+    if ok and palette and palette.registerCommand then
+        palette.registerCommand({
+            id = "github_device_login", title = "GitHub Device Login (⌃⌥⌘L)", category = "Code", icon = "🔑",
+            keywords = "github device code login gh auth authorize activate",
+            fn = M.run,
+        })
+    end
+end
+
+M.title = "GitHub Device Login"
+M.icon = function() return "🔑" end
+M.buildMenu = function()
+    return { { title = "Enter Copied Code  (⌃⌥⌘L)", fn = M.run } }
+end
+if env.getBool("ENABLE_MENUBAR_HUB", true) then
+    local ok, hub = pcall(require, "menubar_hub")
+    if ok and hub and hub.registerTool then hub.registerTool(M) end
+end
+
 return M
